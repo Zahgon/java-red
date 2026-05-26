@@ -4,7 +4,6 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import io.github.avivcarmis.javared.future.callbacks.Callback;
 import io.github.avivcarmis.javared.future.callbacks.EmptyCallback;
-
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -20,21 +19,18 @@ import java.util.concurrent.atomic.AtomicReference;
 public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutureOf<T> {
 
     // Fields
-
     /**
      * the resulted value of the future
      */
     private final AtomicReference<T> _value;
 
     // Constructors
-
     @SuppressWarnings("WeakerAccess")
     protected OpenRedFutureOf() {
         _value = new AtomicReference<>(null);
     }
 
     // Public
-
     /**
      * Resolves the future, marking it successfully completed.
      * As result of this method invocation, all registered success and finally callbacks
@@ -44,8 +40,7 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param value the value to resolve the future with
      */
     public void resolve(T value) {
-        _value.compareAndSet(null, value);
-        resolve(value, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,8 +52,7 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param value the value to resolve the future with
      */
     public void tryResolve(T value) {
-        _value.compareAndSet(null, value);
-        resolve(value, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +68,7 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param future future to follow
      */
     public void follow(RedFutureOf<T> future) {
-        future.addSuccessCallback(this::resolve).addFailureCallback(this::fail);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +85,7 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param future   future to follow
      */
     public void follow(Executor executor, RedFutureOf<T> future) {
-        future.addSuccessCallback(executor, this::resolve).addFailureCallback(executor, this::fail);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +101,7 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param listenableFuture future to follow
      */
     public void follow(ListenableFuture<T> listenableFuture) {
-        Futures.addCallback(listenableFuture, safeCallback(this::resolve, this::fail));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -124,90 +118,81 @@ public class OpenRedFutureOf<T> extends BaseOpenRedFuture<T> implements RedFutur
      * @param listenableFuture   future to follow
      */
     public void follow(Executor executor, ListenableFuture<T> listenableFuture) {
-        Futures.addCallback(listenableFuture, safeCallback(this::resolve, this::fail), executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addSuccessCallback(Callback<T> callback) {
-        Futures.addCallback(getListenableFuture(), safeCallback(callback, null));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addSuccessCallback(Executor executor, Callback<T> callback) {
-        Futures.addCallback(getListenableFuture(), safeCallback(callback, null), executor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T tryGet() {
-        return _value.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T waitAndGet() throws ExecutionException, InterruptedException {
-        return getListenableFuture().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T waitAndGet(long timeout, TimeUnit unit) throws ExecutionException, InterruptedException, TimeoutException {
-        return getListenableFuture().get(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addSuccessCallback(EmptyCallback callback) {
-        super.addSuccessCallback(callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addSuccessCallback(Executor executor, EmptyCallback callback) {
-        super.addSuccessCallback(executor, callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addFailureCallback(Callback<Throwable> callback) {
-        super.addFailureCallback(callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addFailureCallback(Executor executor, Callback<Throwable> callback) {
-        super.addFailureCallback(executor, callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addFinallyCallback(EmptyCallback callback) {
-        super.addFinallyCallback(callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFutureOf<T> addFinallyCallback(Executor executor, EmptyCallback callback) {
-        super.addFinallyCallback(executor, callback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
-        return getListenableFuture().cancel(mayInterruptIfRunning);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCancelled() {
-        return getListenableFuture().isCancelled();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get() throws InterruptedException, ExecutionException {
-        return getListenableFuture().get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
-        return getListenableFuture().get(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

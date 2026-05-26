@@ -2,7 +2,6 @@ package io.github.avivcarmis.javared.future;
 
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -14,21 +13,18 @@ import java.util.List;
 public class RedFutureHub {
 
     // Fields
-
     /**
      * All the hub's tracked futures.
      */
     private final List<ListenableFuture<?>> listenableFutures;
 
     // Constructors
-
     @SuppressWarnings("WeakerAccess")
     protected RedFutureHub() {
         listenableFutures = new LinkedList<>();
     }
 
     // Public
-
     /**
      * Requests the hub to provide and track a single instance of {@link OpenRedFuture}.
      * The instance may be resolved, failed or follow other futures, and will be tracked
@@ -37,9 +33,7 @@ public class RedFutureHub {
      * @return a new instance of {@link OpenRedFuture}
      */
     public OpenRedFuture provideFuture() {
-        OpenRedFuture future = RedFuture.future();
-        listenableFutures.add(future.getListenableFuture());
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,9 +45,7 @@ public class RedFutureHub {
      * @return a new instance of {@link OpenRedFutureOf}
      */
     public <T> OpenRedFutureOf<T> provideFutureOf() {
-        OpenRedFutureOf<T> future = RedFuture.futureOf();
-        listenableFutures.add(future.getListenableFuture());
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,8 +56,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptFuture(RedFuture future) {
-        listenableFutures.add(future.getListenableFuture());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,10 +67,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptFutures(Collection<RedFuture> futures) {
-        for (RedFuture future : futures) {
-            listenableFutures.add(future.getListenableFuture());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,10 +78,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptFutures(RedFuture... futures) {
-        for (RedFuture future : futures) {
-            listenableFutures.add(future.getListenableFuture());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,8 +89,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptListenableFuture(ListenableFuture future) {
-        listenableFutures.add(future);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,10 +100,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptListenableFutures(Collection<ListenableFuture> futures) {
-        for (ListenableFuture future : futures) {
-            listenableFutures.add(future);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,8 +111,7 @@ public class RedFutureHub {
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
     public RedFutureHub adoptListenableFutures(ListenableFuture<?>... futures) {
-        Collections.addAll(listenableFutures, futures);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,14 +124,7 @@ public class RedFutureHub {
      * @return the united future.
      */
     public RedFuture uniteOptimistically() {
-        RedFuture validated = validate();
-        if (validated != null) {
-            return validated;
-        }
-        ListenableFuture<List<Object>> collection = Futures.allAsList(listenableFutures);
-        OpenRedFuture future = RedFuture.future();
-        future.follow(collection);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,14 +136,7 @@ public class RedFutureHub {
      * @return the united future.
      */
     public RedFuture unitePessimistically() {
-        RedFuture validated = validate();
-        if (validated != null) {
-            return validated;
-        }
-        ListenableFuture<List<Object>> collection = Futures.successfulAsList(listenableFutures);
-        OpenRedFuture future = RedFuture.future();
-        future.follow(collection);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -184,19 +150,10 @@ public class RedFutureHub {
      * @return the united future.
      */
     public RedFuture uniteCautiously() {
-        RedFuture validated = validate();
-        if (validated != null) {
-            return validated;
-        }
-        RedFuture optimistic = uniteOptimistically();
-        RedFuture pessimistic = unitePessimistically();
-        OpenRedFuture future = RedFuture.future();
-        pessimistic.addSuccessCallback(() -> future.follow(optimistic));
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Private
-
     private RedFuture validate() {
         if (listenableFutures.size() == 0) {
             return RedFuture.resolved();
@@ -208,5 +165,4 @@ public class RedFutureHub {
         }
         return null;
     }
-
 }

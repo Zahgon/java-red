@@ -4,7 +4,6 @@ import com.google.common.util.concurrent.JdkFutureAdapters;
 import com.google.common.util.concurrent.ListenableFuture;
 import io.github.avivcarmis.javared.future.callbacks.Callback;
 import io.github.avivcarmis.javared.future.callbacks.EmptyCallback;
-
 import java.util.concurrent.*;
 
 /**
@@ -20,7 +19,7 @@ public interface RedFuture {
      * Attach a no-parameter callback to be invoked when the future is successfully resolved.
      * When a certain thread resolves the future, it will directly invoke the callback.
      * If the future is already resolved, the callback will be directly invoked.
-     * 
+     *
      * @param callback callback to be invoked when the future is successfully resolved
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
@@ -31,7 +30,7 @@ public interface RedFuture {
      * When a certain thread resolves the future, it will queue the callback invocation to the
      * given executor.
      * If the future is already resolved, the callback will be immediately queued.
-     * 
+     *
      * @param executor executor to invoke the callback
      * @param callback callback to be invoked when the future is successfully resolved
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
@@ -42,7 +41,7 @@ public interface RedFuture {
      * Attach a callback receiving a throwable to be invoked when the future is failed.
      * When a certain thread fails the future, it will directly invoke the callback.
      * If the future has already failed, the callback will be directly invoked.
-     * 
+     *
      * @param callback callback receiving a throwable to be invoked when the future is failed
      * @return this, @see <a href="https://en.wikipedia.org/wiki/Fluent_interface">Fluent interface</a>
      */
@@ -61,7 +60,7 @@ public interface RedFuture {
     RedFuture addFailureCallback(Executor executor, Callback<Throwable> callback);
 
     /**
-     * Attach a no-parameter callback to be invoked when the future is either successfully 
+     * Attach a no-parameter callback to be invoked when the future is either successfully
      * resolved, or otherwise failed, in resemblance to java finally block.
      * When a certain thread resolves the future, it will directly invoke the callback.
      * If the future is already complete, the callback will be directly invoked.
@@ -111,8 +110,7 @@ public interface RedFuture {
      * @throws TimeoutException if the wait timed out
      * @see Future#get(long, TimeUnit)
      */
-    void waitForCompletion(long timeout, TimeUnit unit)
-            throws ExecutionException, InterruptedException, TimeoutException;
+    void waitForCompletion(long timeout, TimeUnit unit) throws ExecutionException, InterruptedException, TimeoutException;
 
     /**
      * @return the underlying Guava {@link ListenableFuture}
@@ -120,12 +118,11 @@ public interface RedFuture {
     ListenableFuture<?> getListenableFuture();
 
     // Package Constructors
-
     /**
      * @return a new instance of {@link OpenRedFuture}
      */
     static OpenRedFuture future() {
-        return new OpenRedFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,16 +130,14 @@ public interface RedFuture {
      * @return a new instance of {@link OpenRedFutureOf}
      */
     static <T> OpenRedFutureOf<T> futureOf() {
-        return new OpenRedFutureOf<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return a new instance of {@link OpenRedFuture} which is already resolved
      */
     static RedFuture resolved() {
-        OpenRedFuture future = future();
-        future.resolve();
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,9 +146,7 @@ public interface RedFuture {
      * @return a new instance of {@link OpenRedFutureOf} which is already resolved with given value
      */
     static <T> RedFutureOf<T> resolvedOf(T value) {
-        OpenRedFutureOf<T> future = futureOf();
-        future.resolve(value);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -161,9 +154,7 @@ public interface RedFuture {
      * @return a new instance of {@link OpenRedFuture} which is already failed with given throwable
      */
     static RedFuture failed(Throwable t) {
-        OpenRedFuture future = future();
-        future.fail(t);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,9 +163,7 @@ public interface RedFuture {
      * @return a new instance of {@link OpenRedFutureOf} which is already failed with given throwable
      */
     static <T> RedFutureOf<T> failedOf(Throwable t) {
-        OpenRedFutureOf<T> future = futureOf();
-        future.fail(t);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,15 +174,7 @@ public interface RedFuture {
      * @return a RedFuture instance tracking the given {@link Future}
      */
     static <T> RedFutureOf<T> convert(Future<T> future) {
-        if (future instanceof RedFutureOf) {
-            return (RedFutureOf<T>) future;
-        }
-        if (future instanceof ListenableFuture) {
-            OpenRedFutureOf<T> result = futureOf();
-            result.follow((ListenableFuture<T>) future);
-            return result;
-        }
-        return convert(JdkFutureAdapters.listenInPoolThread(future));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,22 +188,13 @@ public interface RedFuture {
      * @return a RedFuture instance tracking the given {@link Future}
      */
     static <T> RedFutureOf<T> convert(Future<T> future, Executor executor) {
-        if (future instanceof RedFutureOf) {
-            return (RedFutureOf<T>) future;
-        }
-        if (future instanceof ListenableFuture) {
-            OpenRedFutureOf<T> result = futureOf();
-            result.follow(executor, (ListenableFuture<T>) future);
-            return result;
-        }
-        return convert(JdkFutureAdapters.listenInPoolThread(future, executor), executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return a new instance of {@link RedFutureHub}
      */
     static RedFutureHub hub() {
-        return new RedFutureHub();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

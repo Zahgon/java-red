@@ -11,7 +11,6 @@ import io.github.avivcarmis.javared.future.RedFuture;
 abstract public class RedVoidSynchronizer<INPUT> extends BaseRedSynchronizer {
 
     // Public
-
     /**
      * Receive an input and executes it, returns a {@link RedFuture}
      * of the execution completion.
@@ -20,16 +19,10 @@ abstract public class RedVoidSynchronizer<INPUT> extends BaseRedSynchronizer {
      * @return {@link RedFuture} of the execution output
      */
     public RedFuture execute(INPUT input) {
-        try {
-            Marker result = handle(input);
-            return result == null ? null : result._future;
-        } catch (Throwable t) {
-            return RedFuture.failedOf(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Private
-
     /**
      * Implements the execution flow of the Synchronizer
      * @param input input to handle
@@ -37,5 +30,4 @@ abstract public class RedVoidSynchronizer<INPUT> extends BaseRedSynchronizer {
      * @throws Throwable to enable throwable catching
      */
     abstract protected Marker handle(INPUT input) throws Throwable;
-
 }

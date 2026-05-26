@@ -2,7 +2,6 @@ package io.github.avivcarmis.javared.future;
 
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
-
 import java.util.concurrent.Executor;
 
 /**
@@ -12,12 +11,11 @@ import java.util.concurrent.Executor;
 public class OpenRedFuture extends BaseOpenRedFuture<Void> {
 
     // Constructors
-
     @SuppressWarnings("WeakerAccess")
-    protected OpenRedFuture() {}
+    protected OpenRedFuture() {
+    }
 
     // Public
-
     /**
      * Resolves the future, marking it successfully completed.
      * As result of this method invocation, all registered success and finally callbacks
@@ -25,7 +23,7 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * If the future is already completed, a warning will be logged. @see {@link #resolve(Object, boolean)}
      */
     public void resolve() {
-        resolve(null, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,7 +33,7 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * If the future is already completed, this call will be ignored.
      */
     public void tryResolve() {
-        resolve(null, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +49,7 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * @param future future to follow
      */
     public void follow(RedFuture future) {
-        future.addSuccessCallback(this::resolve).addFailureCallback(this::fail);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +66,7 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * @param future   future to follow
      */
     public void follow(Executor executor, RedFuture future) {
-        future.addSuccessCallback(executor, this::resolve).addFailureCallback(executor, this::fail);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +82,7 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * @param listenableFuture future to follow
      */
     public void follow(ListenableFuture<?> listenableFuture) {
-        Futures.addCallback(listenableFuture, safeCallback(o -> resolve(), this::fail));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,7 +99,6 @@ public class OpenRedFuture extends BaseOpenRedFuture<Void> {
      * @param listenableFuture   future to follow
      */
     public void follow(Executor executor, ListenableFuture<?> listenableFuture) {
-        Futures.addCallback(listenableFuture, safeCallback(o -> resolve(), this::fail), executor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

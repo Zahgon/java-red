@@ -5,7 +5,6 @@ import io.github.avivcarmis.javared.future.RedFuture;
 import io.github.avivcarmis.javared.future.RedFutureHub;
 import io.github.avivcarmis.javared.future.callbacks.EmptyCallback;
 import org.junit.Assert;
-
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -41,14 +40,12 @@ import java.util.concurrent.atomic.AtomicReference;
 public class RedTestContext {
 
     // Constants
-
     /**
      * Scheduler service for scheduling late callbacks
      */
     private static final ScheduledExecutorService SCHEDULER = Executors.newScheduledThreadPool(1);
 
     // Fields
-
     /**
      * The context assertion interface
      */
@@ -79,7 +76,6 @@ public class RedTestContext {
     private boolean _testActive;
 
     // Constructors
-
     RedTestContext(Thread executingThread) {
         assertions = new Assertions();
         _executingThread = executingThread;
@@ -89,7 +85,6 @@ public class RedTestContext {
     }
 
     // Public
-
     /**
      * Forks the test, and returns the fork instance.
      * The returned instance must be held and completed, for the test to successful complete.
@@ -103,7 +98,7 @@ public class RedTestContext {
      * @return a fork instance
      */
     public Fork fork() {
-        return new Fork(_hub.provideFuture());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +107,7 @@ public class RedTestContext {
      * @param throwable cause
      */
     public void fail(Throwable throwable) {
-        handleFailure(throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,14 +116,14 @@ public class RedTestContext {
      * @param message reason
      */
     public void fail(String message) {
-        handleFailure(new RuntimeException(message));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Fails the test.
      */
     public void fail() {
-        handleFailure(new RuntimeException());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +134,7 @@ public class RedTestContext {
      * @param runnable the runnable task to execute
      */
     public void scheduleTask(long delay, TimeUnit unit, Runnable runnable) {
-        SCHEDULER.schedule(runnable, delay, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +144,7 @@ public class RedTestContext {
      * @param runnable    the runnable task to execute
      */
     public void scheduleTask(long delayMillis, Runnable runnable) {
-        scheduleTask(delayMillis, TimeUnit.MILLISECONDS, runnable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +155,7 @@ public class RedTestContext {
      * @return a new instance of {@link TimingValidator}
      */
     public TimingValidator timingValidator() {
-        return new TimingValidator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,32 +168,29 @@ public class RedTestContext {
      * @return whether or not the test is still pending results
      */
     public boolean isTestActive() {
-        return _testActive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Private
-
     /**
      * Marks the test as completed.
      */
     void close() {
-        _testActive = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return an optimistic union of all the forks futures.
      */
     RedFuture unite() {
-        return _hub.uniteOptimistically();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @throws Throwable any failure of the context that hasn't been thrown on the executing thread.
      */
     void checkAssertions() throws Throwable {
-        if (_firstFailure.get() != null) {
-            throw _firstFailure.get();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -234,25 +226,22 @@ public class RedTestContext {
     public static class Fork {
 
         // Fields
-
         /**
          * The underlying future to resolve or fail
          */
         private final OpenRedFuture _future;
 
         // Constructors
-
         private Fork(OpenRedFuture future) {
             _future = future;
         }
 
         // Public
-
         /**
          * Mark the fork as completed, allowing the test to successfully complete
          */
         public void complete() {
-            _future.resolve();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -261,7 +250,7 @@ public class RedTestContext {
          * @param throwable cause of failure
          */
         public void fail(Throwable throwable) {
-            _future.fail(throwable);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -270,7 +259,7 @@ public class RedTestContext {
          * @param message reason of failure
          */
         public void fail(String message) {
-            _future.fail(new RuntimeException(message));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -278,9 +267,8 @@ public class RedTestContext {
          * calling {@link RedTestContext#fail()}
          */
         public void fail() {
-            _future.fail(new RuntimeException());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -293,20 +281,17 @@ public class RedTestContext {
     public class TimingValidator {
 
         // Fields
-
         /**
          * The system time in nanoseconds at the moment of creation
          */
         private final long _startTimeNano;
 
         // Constructors
-
         private TimingValidator() {
             _startTimeNano = System.nanoTime();
         }
 
         // Public
-
         /**
          * Validates whether or not the given period of time has passed since
          * the creation of the {@link TimingValidator} instance.
@@ -318,9 +303,7 @@ public class RedTestContext {
          * @param unit time unit to use
          */
         public void validatePassed(long time, TimeUnit unit) {
-            if (timePassedNanos() < unit.toNanos(time)) {
-                fail(new NotPassedException(time, unit));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -333,7 +316,7 @@ public class RedTestContext {
          * @param timeMillis milliseconds expected to have passed
          */
         public void validatePassed(long timeMillis) {
-            validatePassed(timeMillis, TimeUnit.MILLISECONDS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -347,9 +330,7 @@ public class RedTestContext {
          * @param unit time unit to use
          */
         public void validateNotPassed(long time, TimeUnit unit) {
-            if (timePassedNanos() >= unit.toNanos(time)) {
-                fail(new PassedException(time, unit));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -362,11 +343,10 @@ public class RedTestContext {
          * @param timeMillis milliseconds expected to not have passed
          */
         public void validateNotPassed(long timeMillis) {
-            validateNotPassed(timeMillis, TimeUnit.MILLISECONDS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // Private
-
         /**
          * @return time in nanoseconds passed since creation
          */
@@ -380,10 +360,8 @@ public class RedTestContext {
         public class PassedException extends Exception {
 
             private PassedException(long expected, TimeUnit unit) {
-                super(String.format("expected %d %s not to pass, but %d %s passed",
-                        expected, unit.name(), unit.convert(timePassedNanos(), TimeUnit.NANOSECONDS), unit.name()));
+                super(String.format("expected %d %s not to pass, but %d %s passed", expected, unit.name(), unit.convert(timePassedNanos(), TimeUnit.NANOSECONDS), unit.name()));
             }
-
         }
 
         /**
@@ -392,12 +370,9 @@ public class RedTestContext {
         public class NotPassedException extends Exception {
 
             private NotPassedException(long expected, TimeUnit unit) {
-                super(String.format("expected %d %s to pass, but only %d %s passed",
-                        expected, unit.name(), unit.convert(timePassedNanos(), TimeUnit.NANOSECONDS), unit.name()));
+                super(String.format("expected %d %s to pass, but only %d %s passed", expected, unit.name(), unit.convert(timePassedNanos(), TimeUnit.NANOSECONDS), unit.name()));
             }
-
         }
-
     }
 
     /**
@@ -407,189 +382,187 @@ public class RedTestContext {
     public class Assertions {
 
         public void assertTrue(String message, boolean condition) {
-            assertion(() -> Assert.assertTrue(message, condition));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertTrue(boolean condition) {
-            assertion(() -> Assert.assertTrue(condition));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertFalse(String message, boolean condition) {
-            assertion(() -> Assert.assertFalse(message, condition));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertFalse(boolean condition) {
-            assertion(() -> Assert.assertFalse(condition));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(String message, Object expected, Object actual) {
-            assertion(() -> Assert.assertEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(Object expected, Object actual) {
-            assertion(() -> Assert.assertEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(String message, Object unexpected, Object actual) {
-            assertion(() -> Assert.assertNotEquals(message, unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(Object unexpected, Object actual) {
-            assertion(() -> Assert.assertNotEquals(unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(String message, long unexpected, long actual) {
-            assertion(() -> Assert.assertNotEquals(message, unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(long unexpected, long actual) {
-            assertion(() -> Assert.assertNotEquals(unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(String message, double unexpected, double actual, double delta) {
-            assertion(() -> Assert.assertNotEquals(message, unexpected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(double unexpected, double actual, double delta) {
-            assertion(() -> Assert.assertNotEquals(unexpected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(float unexpected, float actual, float delta) {
-            assertion(() -> Assert.assertNotEquals(unexpected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, Object[] expected, Object[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(Object[] expected, Object[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, boolean[] expected, boolean[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(boolean[] expected, boolean[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, byte[] expected, byte[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(byte[] expected, byte[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, char[] expected, char[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(char[] expected, char[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, short[] expected, short[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(short[] expected, short[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, int[] expected, int[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(int[] expected, int[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, long[] expected, long[] actual) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(long[] expected, long[] actual) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, double[] expected, double[] actual, double delta) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(double[] expected, double[] actual, double delta) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(String message, float[] expected, float[] actual, float delta) {
-            assertion(() -> Assert.assertArrayEquals(message, expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertArrayEquals(float[] expected, float[] actual, float delta) {
-            assertion(() -> Assert.assertArrayEquals(expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(String message, double expected, double actual, double delta) {
-            assertion(() -> Assert.assertEquals(message, expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(String message, float expected, float actual, float delta) {
-            assertion(() -> Assert.assertEquals(message, expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotEquals(String message, float unexpected, float actual, float delta) {
-            assertion(() -> Assert.assertNotEquals(message, unexpected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(long expected, long actual) {
-            assertion(() -> Assert.assertEquals(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(String message, long expected, long actual) {
-            assertion(() -> Assert.assertEquals(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(double expected, double actual, double delta) {
-            assertion(() -> Assert.assertEquals(expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertEquals(float expected, float actual, float delta) {
-            assertion(() -> Assert.assertEquals(expected, actual, delta));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotNull(String message, Object object) {
-            assertion(() -> Assert.assertNotNull(message, object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotNull(Object object) {
-            assertion(() -> Assert.assertNotNull(object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNull(String message, Object object) {
-            assertion(() -> Assert.assertNull(message, object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNull(Object object) {
-            assertion(() -> Assert.assertNull(object));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertSame(String message, Object expected, Object actual) {
-            assertion(() -> Assert.assertSame(message, expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertSame(Object expected, Object actual) {
-            assertion(() -> Assert.assertSame(expected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotSame(String message, Object unexpected, Object actual) {
-            assertion(() -> Assert.assertNotSame(message, unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void assertNotSame(Object unexpected, Object actual) {
-            assertion(() -> Assert.assertNotSame(unexpected, actual));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

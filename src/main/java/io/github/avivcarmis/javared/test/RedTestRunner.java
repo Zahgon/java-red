@@ -6,7 +6,6 @@ import org.junit.runners.BlockJUnit4ClassRunner;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.Statement;
-
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -27,28 +26,19 @@ import java.util.concurrent.TimeoutException;
 public class RedTestRunner extends BlockJUnit4ClassRunner {
 
     // Constructors
-
     public RedTestRunner(Class<?> aClass) throws InitializationError {
         super(aClass);
     }
 
     // private
-
     @Override
     protected Statement methodInvoker(FrameworkMethod method, Object test) {
-        return new AsyncInvokeMethod(method, test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void validateTestMethods(List<Throwable> errors) {
-        List<FrameworkMethod> methods = getTestClass().getAnnotatedMethods(Test.class);
-        for (FrameworkMethod method : methods) {
-            method.validatePublicVoid(false, errors);
-            if (!isNormalTest(method) && !isAsyncTest(method)) {
-                errors.add(new Exception("Method " + method.getName() + " can either have no parameters, or" +
-                        "one AsyncTest parameter"));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,13 +63,11 @@ public class RedTestRunner extends BlockJUnit4ClassRunner {
     private static class AsyncInvokeMethod extends InvokeMethod {
 
         // Fields
-
         private final FrameworkMethod _testMethod;
 
         private final Object _target;
 
         // Constructors
-
         private AsyncInvokeMethod(FrameworkMethod testMethod, Object target) {
             super(testMethod, target);
             this._testMethod = testMethod;
@@ -87,34 +75,9 @@ public class RedTestRunner extends BlockJUnit4ClassRunner {
         }
 
         // Public
-
         @Override
         public void evaluate() throws Throwable {
-            if (isNormalTest(_testMethod)) {
-                super.evaluate();
-            }
-            else {
-                RedTestContext testContext = new RedTestContext(Thread.currentThread());
-                long testTimeout = 60000;
-                Test testAnnotation = _testMethod.getAnnotation(Test.class);
-                if (testAnnotation != null) {
-                    if (testAnnotation.timeout() > 0) {
-                        testTimeout = testAnnotation.timeout();
-                    }
-                }
-                _testMethod.invokeExplosively(_target, testContext);
-                try {
-                    testContext.unite().waitForCompletion(testTimeout, TimeUnit.MILLISECONDS);
-                } catch (TimeoutException e) {
-                    throw new AssertionError("test took more than " + testTimeout + "ms to complete");
-                } catch (ExecutionException e) {
-                    throw e.getCause();
-                } catch (InterruptedException ignored) {}
-                testContext.checkAssertions();
-                testContext.close();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

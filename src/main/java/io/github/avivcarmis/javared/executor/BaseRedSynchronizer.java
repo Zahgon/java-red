@@ -5,7 +5,6 @@ import io.github.avivcarmis.javared.future.OpenRedFuture;
 import io.github.avivcarmis.javared.future.OpenRedFutureOf;
 import io.github.avivcarmis.javared.future.RedFuture;
 import io.github.avivcarmis.javared.future.RedFutureOf;
-
 import java.util.Arrays;
 import java.util.concurrent.Future;
 
@@ -40,16 +39,13 @@ import java.util.concurrent.Future;
 abstract public class BaseRedSynchronizer {
 
     // Constants
-
     /**
      * An instance of {@link ReturnClassifier} with 0 parameters to be used for direct
      * produce and execute calls (i.e. {@link #execute(Command.Command0)}, {@link #produce(Class)}, etc...)
      */
-    private static final ReturnClassifier.Classifier0 RETURN_CLASSIFIER_0 =
-            new ReturnClassifier.Classifier0();
+    private static final ReturnClassifier.Classifier0 RETURN_CLASSIFIER_0 = new ReturnClassifier.Classifier0();
 
     // Private
-
     /**
      * Execute the given command directly, without waiting for any result or markers,
      * and return a marker of the execution.
@@ -60,7 +56,7 @@ abstract public class BaseRedSynchronizer {
      * @return marker of the execution
      */
     protected Marker execute(Command.Command0 command) {
-        return RETURN_CLASSIFIER_0.execute(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +72,7 @@ abstract public class BaseRedSynchronizer {
      * @return a runner to execute upon
      */
     protected <R> Runner.Runner0<R, R> produce(Class<R> tClass) {
-        return RETURN_CLASSIFIER_0.produce(tClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -92,7 +88,7 @@ abstract public class BaseRedSynchronizer {
      * @return a runner to execute upon
      */
     protected <R> Runner.Runner0<Future<R>, R> produceFutureOf(Class<R> tClass) {
-        return RETURN_CLASSIFIER_0.produceFutureOf(tClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,9 +100,8 @@ abstract public class BaseRedSynchronizer {
      * @param markers markers to be used as preconditions
      * @return {@link FutureTransformer} to choose which kind of results to expect
      */
-    protected FutureTransformer.Unlocked.Unlocked0
-    ifMarkers(Marker... markers) {
-        return new FutureTransformer.Unlocked.Unlocked0(markers);
+    protected FutureTransformer.Unlocked.Unlocked0 ifMarkers(Marker... markers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,10 +115,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T0> type of result0
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given result
      */
-    protected <T0>
-    FutureTransformer.Unlocked.Unlocked1<T0>
-    ifResult(Result<T0> f0) {
-        return new FutureTransformer.Unlocked.Unlocked1<>(f0);
+    protected <T0> FutureTransformer.Unlocked.Unlocked1<T0> ifResult(Result<T0> f0) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,10 +132,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T1> type of result1
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1>
-    FutureTransformer.Unlocked.Unlocked2<T0, T1>
-    ifResults(Result<T0> f0, Result<T1> f1) {
-        return new FutureTransformer.Unlocked.Unlocked2<>(f0, f1);
+    protected <T0, T1> FutureTransformer.Unlocked.Unlocked2<T0, T1> ifResults(Result<T0> f0, Result<T1> f1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,10 +151,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T2> type of result2
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2>
-    FutureTransformer.Unlocked.Unlocked3<T0, T1, T2>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2) {
-        return new FutureTransformer.Unlocked.Unlocked3<>(f0, f1, f2);
+    protected <T0, T1, T2> FutureTransformer.Unlocked.Unlocked3<T0, T1, T2> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,10 +172,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T3> type of result3
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3>
-    FutureTransformer.Unlocked.Unlocked4<T0, T1, T2, T3>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3) {
-        return new FutureTransformer.Unlocked.Unlocked4<>(f0, f1, f2, f3);
+    protected <T0, T1, T2, T3> FutureTransformer.Unlocked.Unlocked4<T0, T1, T2, T3> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -208,10 +195,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T4> type of result4
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4>
-    FutureTransformer.Unlocked.Unlocked5<T0, T1, T2, T3, T4>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4) {
-        return new FutureTransformer.Unlocked.Unlocked5<>(f0, f1, f2, f3, f4);
+    protected <T0, T1, T2, T3, T4> FutureTransformer.Unlocked.Unlocked5<T0, T1, T2, T3, T4> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,11 +220,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T5> type of result5
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4, T5>
-    FutureTransformer.Unlocked.Unlocked6<T0, T1, T2, T3, T4, T5>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4,
-              Result<T5> f5) {
-        return new FutureTransformer.Unlocked.Unlocked6<>(f0, f1, f2, f3, f4, f5);
+    protected <T0, T1, T2, T3, T4, T5> FutureTransformer.Unlocked.Unlocked6<T0, T1, T2, T3, T4, T5> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4, Result<T5> f5) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,11 +247,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T6> type of result6
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4, T5, T6>
-    FutureTransformer.Unlocked.Unlocked7<T0, T1, T2, T3, T4, T5, T6>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4,
-              Result<T5> f5, Result<T6> f6) {
-        return new FutureTransformer.Unlocked.Unlocked7<>(f0, f1, f2, f3, f4, f5, f6);
+    protected <T0, T1, T2, T3, T4, T5, T6> FutureTransformer.Unlocked.Unlocked7<T0, T1, T2, T3, T4, T5, T6> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4, Result<T5> f5, Result<T6> f6) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -297,12 +276,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T7> type of result7
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4, T5, T6, T7>
-    FutureTransformer.Unlocked.Unlocked8<T0, T1, T2, T3, T4, T5, T6, T7>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4,
-              Result<T5> f5, Result<T6> f6, Result<T7> f7) {
-        return new FutureTransformer.Unlocked.Unlocked8<>(f0, f1, f2, f3, f4, f5,
-                f6, f7);
+    protected <T0, T1, T2, T3, T4, T5, T6, T7> FutureTransformer.Unlocked.Unlocked8<T0, T1, T2, T3, T4, T5, T6, T7> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4, Result<T5> f5, Result<T6> f6, Result<T7> f7) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -332,12 +307,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T8> type of result8
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4, T5, T6, T7, T8>
-    FutureTransformer.Unlocked.Unlocked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4,
-              Result<T5> f5, Result<T6> f6, Result<T7> f7, Result<T8> f8) {
-        return new FutureTransformer.Unlocked.Unlocked9<>(f0, f1, f2, f3, f4, f5,
-                f6, f7, f8);
+    protected <T0, T1, T2, T3, T4, T5, T6, T7, T8> FutureTransformer.Unlocked.Unlocked9<T0, T1, T2, T3, T4, T5, T6, T7, T8> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4, Result<T5> f5, Result<T6> f6, Result<T7> f7, Result<T8> f8) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,12 +340,8 @@ abstract public class BaseRedSynchronizer {
      * @param <T9> type of result9
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
-    protected <T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-    FutureTransformer.Unlocked.Unlocked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-    ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4,
-              Result<T5> f5, Result<T6> f6, Result<T7> f7, Result<T8> f8, Result<T9> f9) {
-        return new FutureTransformer.Unlocked.Unlocked10<>(f0, f1, f2, f3, f4, f5,
-                f6, f7, f8, f9);
+    protected <T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> FutureTransformer.Unlocked.Unlocked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> ifResults(Result<T0> f0, Result<T1> f1, Result<T2> f2, Result<T3> f3, Result<T4> f4, Result<T5> f5, Result<T6> f6, Result<T7> f7, Result<T8> f8, Result<T9> f9) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -388,11 +355,10 @@ abstract public class BaseRedSynchronizer {
      * @return {@link FutureTransformer} to choose which kind of completion to expect for given results
      */
     protected FutureTransformer.Unlocked.UnlockedN ifResults(Result... results) {
-        return new FutureTransformer.Unlocked.UnlockedN(results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Middleware classes
-
     /**
      * A middleware class to manipulate and transform future status.
      * This middleware will enable the caller to set the type of the expected result
@@ -404,9 +370,8 @@ abstract public class BaseRedSynchronizer {
      * @param <RETURN_CLASSIFIER> the matching {@link ReturnClassifier} middleware to be returned
      */
     abstract protected static class FutureTransformer<RETURN_CLASSIFIER extends ReturnClassifier> extends Middleware {
-        
-        // Fields
 
+        // Fields
         /**
          * An array of red futures to from previous calls, these futures should not
          * be altered by the current {@link FutureTransformer}.
@@ -416,9 +381,8 @@ abstract public class BaseRedSynchronizer {
          * appear in the _currentLayer
          */
         private final RedFuture[] _currentLayer;
-        
-        // Constructors
 
+        // Constructors
         /**
          * @param previousLayer may be null
          * @param currentLayer may be null
@@ -427,53 +391,27 @@ abstract public class BaseRedSynchronizer {
             super(previousLayer == null ? new RedFuture[0] : previousLayer);
             _currentLayer = currentLayer == null ? new RedFuture[0] : currentLayer;
         }
-        
-        // Public
 
+        // Public
         /**
          * Expect the later results or markers to succeed, and return a {@link ReturnClassifier}
          * to choose which kind of value wrapper to produce
          * @return a {@link ReturnClassifier} to choose which kind of value wrapper to produce
          */
         public RETURN_CLASSIFIER succeed() {
-            return createClassifier(future -> {
-                if (future instanceof RedFutureOf) {
-                    RedFutureOf<?> futureOf = (RedFutureOf) future;
-                    OpenRedFutureOf<Object> result = RedFuture.futureOf();
-                    futureOf.addSuccessCallback(result::resolve);
-                    futureOf.addFailureCallback(throwable ->
-                            result.fail(new PreconditionFailedException.Success(throwable)));
-                    return result;
-                }
-                OpenRedFuture result = RedFuture.future();
-                future.addSuccessCallback(result::resolve);
-                future.addFailureCallback(throwable -> result.fail(new PreconditionFailedException.Success(throwable)));
-                return result;
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
-         * Expect the later results or markers to finish, either by success or failure, 
+         * Expect the later results or markers to finish, either by success or failure,
          * and return a {@link ReturnClassifier} to choose which kind of value wrapper to produce
          * @return a {@link ReturnClassifier} to choose which kind of value wrapper to produce
          */
         public RETURN_CLASSIFIER finish() {
-            return createClassifier(future -> {
-                if (future instanceof RedFutureOf) {
-                    RedFutureOf<?> futureOf = (RedFutureOf) future;
-                    OpenRedFutureOf<Object> result = RedFuture.futureOf();
-                    futureOf.addSuccessCallback(result::resolve);
-                    futureOf.addFailureCallback(throwable -> result.resolve(null));
-                    return result;
-                }
-                OpenRedFuture result = RedFuture.future();
-                future.addFinallyCallback(result::resolve);
-                return result;
-            });
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
-        // Private
 
+        // Private
         /**
          * Receive an array of futures to be used as the current layer, and returns
          * the instance of {@link ReturnClassifier}
@@ -483,8 +421,7 @@ abstract public class BaseRedSynchronizer {
         private RETURN_CLASSIFIER createClassifier(RedFuture[] transformedPreconditions) {
             RedFuture[] allPreconditions = new RedFuture[transformedPreconditions.length + preconditions().length];
             System.arraycopy(preconditions(), 0, allPreconditions, 0, preconditions().length);
-            System.arraycopy(transformedPreconditions, 0, allPreconditions, preconditions().length,
-                    transformedPreconditions.length);
+            System.arraycopy(transformedPreconditions, 0, allPreconditions, preconditions().length, transformedPreconditions.length);
             return classifier(allPreconditions);
         }
 
@@ -495,7 +432,7 @@ abstract public class BaseRedSynchronizer {
          * @return an array of transformed futures
          */
         RedFuture[] mapCurrentLayer(java.util.function.Function<RedFuture, RedFuture> mapper) {
-            return Arrays.stream(_currentLayer).map(mapper).toArray(RedFuture[]::new);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -505,7 +442,7 @@ abstract public class BaseRedSynchronizer {
          * @return a {@link ReturnClassifier} to choose which kind of value wrapper to produce
          */
         RETURN_CLASSIFIER createClassifier(java.util.function.Function<RedFuture, RedFuture> mapper) {
-            return createClassifier(mapCurrentLayer(mapper));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -518,24 +455,22 @@ abstract public class BaseRedSynchronizer {
         /**
          * A {@link FutureTransformer} which overrides the RETURN_CLASSIFIER parameter
          * to {@link ReturnClassifier.Classifier0} in case {@link #fail()} has been called.
-         * 
+         *
          * This is used for example in a case where one performs:
          * ifResult(someResult1, someResult2).fail()
          * we want to propagate this call to a runner that does not supply parameters, since
          * we know that all results has failed.
-         * 
+         *
          * This is, as opposed to:
          * ifResult(someResult1, someResult2).succeed().andMarker(someMarker).fail()
          * in this case, the call to fail should not alter the {@link ReturnClassifier}
          * since we do want to receive someResult1, someResult2 results on runner function.
-         * 
+         *
          * @param <RETURN_CLASSIFIER> the matching {@link ReturnClassifier} to be returned
          */
-        abstract protected static class Unlocked<RETURN_CLASSIFIER extends ReturnClassifier>
-                extends FutureTransformer<RETURN_CLASSIFIER> {
-            
-            // Constructors
+        abstract protected static class Unlocked<RETURN_CLASSIFIER extends ReturnClassifier> extends FutureTransformer<RETURN_CLASSIFIER> {
 
+            // Constructors
             private Unlocked(Result... results) {
                 super(null, Arrays.stream(results).map(r -> r._future).toArray(RedFuture[]::new));
             }
@@ -543,9 +478,8 @@ abstract public class BaseRedSynchronizer {
             private Unlocked(Marker... markers) {
                 super(null, Arrays.stream(markers).map(m -> m._future).toArray(RedFuture[]::new));
             }
-            
-            // Public
 
+            // Public
             /**
              * Expect the later results or markers to fail, and return a
              * {@link ReturnClassifier.Classifier0} to choose which kind of value wrapper to produce
@@ -553,16 +487,10 @@ abstract public class BaseRedSynchronizer {
              * value wrapper to produce
              */
             public ReturnClassifier.Classifier0 fail() {
-                return new ReturnClassifier.Classifier0(mapCurrentLayer(future -> {
-                    OpenRedFuture result = RedFuture.future();
-                    future.addSuccessCallback(() -> result.fail(PreconditionFailedException.Failure.INSTANCE));
-                    future.addFailureCallback(throwable -> result.resolve());
-                    return result;
-                }));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Static
-
             /**
              * An {@link Unlocked} of 0 parameters
              */
@@ -574,9 +502,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier0 classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier0(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -591,9 +518,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier1<T0> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier1<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -609,9 +535,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier2<T0, T1> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier2<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -628,9 +553,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier3<T0, T1, T2> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier3<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -640,8 +564,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T2> type of parameter3
              * @param <T3> type of parameter4
              */
-            public static class Unlocked4<T0, T1, T2, T3>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3>> {
+            public static class Unlocked4<T0, T1, T2, T3> extends Unlocked<ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3>> {
 
                 private Unlocked4(Result... results) {
                     super(results);
@@ -649,9 +572,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier4<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -662,8 +584,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T3> type of parameter4
              * @param <T4> type of parameter5
              */
-            public static class Unlocked5<T0, T1, T2, T3, T4>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4>> {
+            public static class Unlocked5<T0, T1, T2, T3, T4> extends Unlocked<ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4>> {
 
                 private Unlocked5(Result... results) {
                     super(results);
@@ -671,9 +592,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier5<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -685,19 +605,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T4> type of parameter5
              * @param <T5> type of parameter6
              */
-            public static class Unlocked6<T0, T1, T2, T3, T4, T5>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5>> {
+            public static class Unlocked6<T0, T1, T2, T3, T4, T5> extends Unlocked<ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5>> {
 
                 private Unlocked6(Result... results) {
                     super(results);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier6<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -710,20 +627,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T5> type of parameter6
              * @param <T6> type of parameter7
              */
-            public static class Unlocked7<T0, T1, T2, T3, T4, T5, T6>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier7
-                                        <T0, T1, T2, T3, T4, T5, T6>> {
+            public static class Unlocked7<T0, T1, T2, T3, T4, T5, T6> extends Unlocked<ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6>> {
 
                 private Unlocked7(Result... results) {
                     super(results);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier7<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -737,20 +650,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T6> type of parameter7
              * @param <T7> type of parameter8
              */
-            public static class Unlocked8<T0, T1, T2, T3, T4, T5, T6, T7>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier8
-                                        <T0, T1, T2, T3, T4, T5, T6, T7>> {
+            public static class Unlocked8<T0, T1, T2, T3, T4, T5, T6, T7> extends Unlocked<ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7>> {
 
                 private Unlocked8(Result... results) {
                     super(results);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier8<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -765,20 +674,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T7> type of parameter8
              * @param <T8> type of parameter9
              */
-            public static class Unlocked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier9
-                                        <T0, T1, T2, T3, T4, T5, T6, T7, T8>> {
+            public static class Unlocked9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Unlocked<ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8>> {
 
                 private Unlocked9(Result... results) {
                     super(results);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier9<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -794,20 +699,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T8> type of parameter9
              * @param <T9> type of parameter10
              */
-            public static class Unlocked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                    extends Unlocked<ReturnClassifier.ReturnClassifier10
-                                        <T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
+            public static class Unlocked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends Unlocked<ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
 
                 private Unlocked10(Result... results) {
                     super(results);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier10<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -821,11 +722,9 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifierN classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifierN(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
-
         }
 
         /**
@@ -844,29 +743,21 @@ abstract public class BaseRedSynchronizer {
          *
          * @param <RETURN_CLASSIFIER> the matching {@link ReturnClassifier} to be returned
          */
-        abstract protected static class Locked<RETURN_CLASSIFIER extends ReturnClassifier>
-                extends FutureTransformer<RETURN_CLASSIFIER> {
+        abstract protected static class Locked<RETURN_CLASSIFIER extends ReturnClassifier> extends FutureTransformer<RETURN_CLASSIFIER> {
 
             // Constructors
-
             private Locked(RedFuture[] oldPreconditions, Marker... markers) {
                 super(oldPreconditions, Arrays.stream(markers).map(marker -> marker._future).toArray(RedFuture[]::new));
             }
 
             // Public
-
             /**
              * Expect the later results or markers to fail, and return a
              * {@link ReturnClassifier} to choose which kind of value wrapper to produce
              * @return a {@link ReturnClassifier} to choose which kind of value wrapper to produce
              */
             public RETURN_CLASSIFIER fail() {
-                return createClassifier(future -> {
-                    OpenRedFuture result = RedFuture.future();
-                    future.addSuccessCallback(() -> result.fail(PreconditionFailedException.Failure.INSTANCE));
-                    future.addFailureCallback(throwable -> result.resolve());
-                    return result;
-                });
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -880,17 +771,15 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier0 classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier0(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
              * A {@link Locked} of 1 parameter
              * @param <T0> type of parameter1
              */
-            public static class Locked1<T0>
-                    extends Locked<ReturnClassifier.Classifier1<T0>> {
+            public static class Locked1<T0> extends Locked<ReturnClassifier.Classifier1<T0>> {
 
                 private Locked1(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
@@ -898,9 +787,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier1<T0> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier1<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -916,9 +804,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.Classifier2<T0, T1> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.Classifier2<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -927,8 +814,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T1> type of parameter2
              * @param <T2> type of parameter2
              */
-            public static class Locked3<T0, T1, T2>
-                    extends Locked<ReturnClassifier.ReturnClassifier3<T0, T1, T2>> {
+            public static class Locked3<T0, T1, T2> extends Locked<ReturnClassifier.ReturnClassifier3<T0, T1, T2>> {
 
                 private Locked3(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
@@ -936,9 +822,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier3<T0, T1, T2> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier3<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -948,8 +833,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T2> type of parameter2
              * @param <T3> type of parameter4
              */
-            public static class Locked4<T0, T1, T2, T3>
-                    extends Locked<ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3>> {
+            public static class Locked4<T0, T1, T2, T3> extends Locked<ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3>> {
 
                 private Locked4(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
@@ -957,9 +841,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier4<T0, T1, T2, T3> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier4<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -970,8 +853,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T3> type of parameter4
              * @param <T4> type of parameter5
              */
-            public static class Locked5<T0, T1, T2, T3, T4>
-                    extends Locked<ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4>> {
+            public static class Locked5<T0, T1, T2, T3, T4> extends Locked<ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4>> {
 
                 private Locked5(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
@@ -979,9 +861,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier5<T0, T1, T2, T3, T4> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier5<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -993,8 +874,7 @@ abstract public class BaseRedSynchronizer {
              * @param <T4> type of parameter5
              * @param <T5> type of parameter6
              */
-            public static class Locked6<T0, T1, T2, T3, T4, T5>
-                    extends Locked<ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5>> {
+            public static class Locked6<T0, T1, T2, T3, T4, T5> extends Locked<ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5>> {
 
                 private Locked6(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
@@ -1002,9 +882,8 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifier6<T0, T1, T2, T3, T4, T5> classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier6<>(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -1017,19 +896,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T5> type of parameter6
              * @param <T6> type of parameter7
              */
-            public static class Locked7<T0, T1, T2, T3, T4, T5, T6>
-                    extends Locked<ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6>> {
+            public static class Locked7<T0, T1, T2, T3, T4, T5, T6> extends Locked<ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6>> {
 
                 private Locked7(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier7<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -1043,19 +919,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T6> type of parameter7
              * @param <T7> type of parameter8
              */
-            public static class Locked8<T0, T1, T2, T3, T4, T5, T6, T7>
-                    extends Locked<ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7>> {
+            public static class Locked8<T0, T1, T2, T3, T4, T5, T6, T7> extends Locked<ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7>> {
 
                 private Locked8(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier8<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -1070,20 +943,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T7> type of parameter8
              * @param <T8> type of parameter9
              */
-            public static class Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                    extends Locked<ReturnClassifier.ReturnClassifier9
-                                        <T0, T1, T2, T3, T4, T5, T6, T7, T8>> {
+            public static class Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Locked<ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8>> {
 
                 private Locked9(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier9<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -1099,20 +968,16 @@ abstract public class BaseRedSynchronizer {
              * @param <T8> type of parameter9
              * @param <T9> type of parameter10
              */
-            public static class Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                    extends Locked<ReturnClassifier.ReturnClassifier10
-                                        <T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
+            public static class Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends Locked<ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
 
                 private Locked10(RedFuture[] oldPreconditions, Marker... markers) {
                     super(oldPreconditions, markers);
                 }
 
                 @Override
-                protected ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifier10<>(preconditions);
+                protected ReturnClassifier.ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> classifier(RedFuture[] preconditions) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
 
             /**
@@ -1126,13 +991,10 @@ abstract public class BaseRedSynchronizer {
 
                 @Override
                 protected ReturnClassifier.ReturnClassifierN classifier(RedFuture[] preconditions) {
-                    return new ReturnClassifier.ReturnClassifierN(preconditions);
+                    throw new UnsupportedOperationException("STUB: not implemented");
                 }
-
             }
-
         }
-
     }
 
     /**
@@ -1151,38 +1013,21 @@ abstract public class BaseRedSynchronizer {
      * @param <COMMAND>     the type of command to execute when invoking {@link #execute(Command)}
      * @param <TRANSFORMER> the type of transformer to return when calling {@link #andMarkers(Marker...)}
      */
-    abstract protected static class ReturnClassifier<COMMAND extends Command,
-            TRANSFORMER extends FutureTransformer.Locked> extends Middleware {
+    abstract protected static class ReturnClassifier<COMMAND extends Command, TRANSFORMER extends FutureTransformer.Locked> extends Middleware {
 
         // Constructors
-
         private ReturnClassifier(RedFuture[] preconditions) {
             super(preconditions);
         }
 
         // Public
-
         /**
          * Execute the given command, and return a marker of the execution.
          * @param c command to execute
          * @return a marker of the execution
          */
         public Marker execute(COMMAND c) {
-            Marker marker = new Marker();
-            PendingMarker pendingMarker = new PendingMarker(marker);
-            RedFuture
-                    .hub()
-                    .adoptFutures(preconditions())
-                    .uniteOptimistically()
-                    .addFailureCallback(marker._future::fail)
-                    .addSuccessCallback(() -> {
-                        try {
-                            call(c, pendingMarker);
-                        } catch (Throwable t) {
-                            marker._future.fail(t);
-                        }
-                    });
-            return marker;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1191,11 +1036,10 @@ abstract public class BaseRedSynchronizer {
          * @return {@link FutureTransformer.Locked} middleware instance
          */
         public TRANSFORMER andMarkers(Marker... markers) {
-            return transformer(preconditions(), markers);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // Private
-
         /**
          * An implementation of each concrete {@link ReturnClassifier} of calling
          * the given command. This method is abstract since the concrete type of the command
@@ -1216,17 +1060,12 @@ abstract public class BaseRedSynchronizer {
         abstract protected TRANSFORMER transformer(RedFuture[] oldPreconditions, Marker... markers);
 
         // Static
-
         /**
          * A {@link ReturnClassifier} of 0 parameters
          */
-        public static class Classifier0 extends ReturnClassifier<
-                Command.Command0,
-                FutureTransformer.Locked.Locked0
-                > {
+        public static class Classifier0 extends ReturnClassifier<Command.Command0, FutureTransformer.Locked.Locked0> {
 
             // Constructors
-
             private Classifier0() {
                 super(new RedFuture[0]);
             }
@@ -1236,16 +1075,14 @@ abstract public class BaseRedSynchronizer {
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner0<R, R>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner0<>(preconditions(), Converter.value());
+            public <R> Runner.Runner0<R, R> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1254,52 +1091,42 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner0<Future<R>, R>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner0<>(preconditions(), Converter.future());
+            public <R> Runner.Runner0<Future<R>, R> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.Command0 c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked0
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked0(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked0 transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
          * A {@link ReturnClassifier} of 1 parameter
          * @param <T0> type of parameter1
          */
-        public static class Classifier1<T0> extends ReturnClassifier<
-                Command.Command1<T0>,
-                FutureTransformer.Locked.Locked1<T0>
-                > {
+        public static class Classifier1<T0> extends ReturnClassifier<Command.Command1<T0>, FutureTransformer.Locked.Locked1<T0>> {
 
             // Constructors
-
             private Classifier1(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner1<R, R, T0>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner1<>(preconditions(), Converter.value());
+            public <R> Runner.Runner1<R, R, T0> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1308,24 +1135,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner1<Future<R>, R, T0>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner1<>(preconditions(), Converter.future());
+            public <R> Runner.Runner1<Future<R>, R, T0> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.Command1<T0> c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked1<T0>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked1<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked1<T0> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1333,28 +1156,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T0> type of parameter1
          * @param <T1> type of parameter2
          */
-        public static class Classifier2<T0, T1> extends ReturnClassifier<
-                Command.Command2<T0, T1>,
-                FutureTransformer.Locked.Locked2<T0, T1>
-                > {
+        public static class Classifier2<T0, T1> extends ReturnClassifier<Command.Command2<T0, T1>, FutureTransformer.Locked.Locked2<T0, T1>> {
 
             // Constructors
-
             private Classifier2(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner2<R, R, T0, T1>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner2<>(preconditions(), Converter.value());
+            public <R> Runner.Runner2<R, R, T0, T1> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1363,24 +1180,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner2<Future<R>, R, T0, T1>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner2<>(preconditions(), Converter.future());
+            public <R> Runner.Runner2<Future<R>, R, T0, T1> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.Command2<T0, T1> c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked2<T0, T1>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked2<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked2<T0, T1> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1389,28 +1202,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T1> type of parameter2
          * @param <T2> type of parameter3
          */
-        public static class ReturnClassifier3<T0, T1, T2> extends ReturnClassifier<
-                Command.Command3<T0, T1, T2>,
-                FutureTransformer.Locked.Locked3<T0, T1, T2>
-                > {
+        public static class ReturnClassifier3<T0, T1, T2> extends ReturnClassifier<Command.Command3<T0, T1, T2>, FutureTransformer.Locked.Locked3<T0, T1, T2>> {
 
             // Constructors
-
             private ReturnClassifier3(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner3<R, R, T0, T1, T2>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner3<>(preconditions(), Converter.value());
+            public <R> Runner.Runner3<R, R, T0, T1, T2> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1419,24 +1226,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner3<Future<R>, R, T0, T1, T2>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner3<>(preconditions(), Converter.future());
+            public <R> Runner.Runner3<Future<R>, R, T0, T1, T2> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.Command3<T0, T1, T2> c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked3<T0, T1, T2>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked3<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked3<T0, T1, T2> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1446,28 +1249,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T2> type of parameter3
          * @param <T3> type of parameter4
          */
-        public static class ReturnClassifier4<T0, T1, T2, T3> extends ReturnClassifier<
-                Command.Command4<T0, T1, T2, T3>,
-                FutureTransformer.Locked.Locked4<T0, T1, T2, T3>
-                > {
+        public static class ReturnClassifier4<T0, T1, T2, T3> extends ReturnClassifier<Command.Command4<T0, T1, T2, T3>, FutureTransformer.Locked.Locked4<T0, T1, T2, T3>> {
 
             // Constructors
-
             private ReturnClassifier4(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner4<R, R, T0, T1, T2, T3>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner4<>(preconditions(), Converter.value());
+            public <R> Runner.Runner4<R, R, T0, T1, T2, T3> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1476,24 +1273,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner4<Future<R>, R, T0, T1, T2, T3>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner4<>(preconditions(), Converter.future());
+            public <R> Runner.Runner4<Future<R>, R, T0, T1, T2, T3> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.Command4<T0, T1, T2, T3> c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked4<T0, T1, T2, T3>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked4<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked4<T0, T1, T2, T3> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1504,28 +1297,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T3> type of parameter4
          * @param <T4> type of parameter5
          */
-        public static class ReturnClassifier5<T0, T1, T2, T3, T4> extends ReturnClassifier<
-                Command.Command5<T0, T1, T2, T3, T4>,
-                FutureTransformer.Locked.Locked5<T0, T1, T2, T3, T4>
-                > {
+        public static class ReturnClassifier5<T0, T1, T2, T3, T4> extends ReturnClassifier<Command.Command5<T0, T1, T2, T3, T4>, FutureTransformer.Locked.Locked5<T0, T1, T2, T3, T4>> {
 
             // Constructors
-
             private ReturnClassifier5(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner5<R, R, T0, T1, T2, T3, T4>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner5<>(preconditions(), Converter.value());
+            public <R> Runner.Runner5<R, R, T0, T1, T2, T3, T4> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1534,25 +1321,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner5<Future<R>, R, T0, T1, T2, T3, T4>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner5<>(preconditions(), Converter.future());
+            public <R> Runner.Runner5<Future<R>, R, T0, T1, T2, T3, T4> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command5<T0, T1, T2, T3, T4> c, PendingMarker pendingMarker)
-                    throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4));
+            protected void call(Command.Command5<T0, T1, T2, T3, T4> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked5<T0, T1, T2, T3, T4>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked5<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked5<T0, T1, T2, T3, T4> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1564,28 +1346,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T4> type of parameter5
          * @param <T5> type of parameter6
          */
-        public static class ReturnClassifier6<T0, T1, T2, T3, T4, T5> extends ReturnClassifier<
-                Command.Command6<T0, T1, T2, T3, T4, T5>,
-                FutureTransformer.Locked.Locked6<T0, T1, T2, T3, T4, T5>
-                > {
+        public static class ReturnClassifier6<T0, T1, T2, T3, T4, T5> extends ReturnClassifier<Command.Command6<T0, T1, T2, T3, T4, T5>, FutureTransformer.Locked.Locked6<T0, T1, T2, T3, T4, T5>> {
 
             // Constructors
-
             private ReturnClassifier6(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner6<R, R, T0, T1, T2, T3, T4, T5>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner6<>(preconditions(), Converter.value());
+            public <R> Runner.Runner6<R, R, T0, T1, T2, T3, T4, T5> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1594,26 +1370,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner6<Future<R>, R, T0, T1, T2, T3, T4, T5>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner6<>(preconditions(), Converter.future());
+            public <R> Runner.Runner6<Future<R>, R, T0, T1, T2, T3, T4, T5> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command6<T0, T1, T2, T3, T4, T5> c, PendingMarker pendingMarker)
-                    throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5));
+            protected void call(Command.Command6<T0, T1, T2, T3, T4, T5> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked6<T0, T1, T2, T3, T4, T5>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked6<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked6<T0, T1, T2, T3, T4, T5> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1626,28 +1396,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T5> type of parameter6
          * @param <T6> type of parameter7
          */
-        public static class ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6> extends ReturnClassifier<
-                Command.Command7<T0, T1, T2, T3, T4, T5, T6>,
-                FutureTransformer.Locked.Locked7<T0, T1, T2, T3, T4, T5, T6>
-                > {
+        public static class ReturnClassifier7<T0, T1, T2, T3, T4, T5, T6> extends ReturnClassifier<Command.Command7<T0, T1, T2, T3, T4, T5, T6>, FutureTransformer.Locked.Locked7<T0, T1, T2, T3, T4, T5, T6>> {
 
             // Constructors
-
             private ReturnClassifier7(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner7<R, R, T0, T1, T2, T3, T4, T5, T6>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner7<>(preconditions(), Converter.value());
+            public <R> Runner.Runner7<R, R, T0, T1, T2, T3, T4, T5, T6> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1656,26 +1420,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner7<Future<R>, R, T0, T1, T2, T3, T4, T5, T6>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner7<>(preconditions(), Converter.future());
+            public <R> Runner.Runner7<Future<R>, R, T0, T1, T2, T3, T4, T5, T6> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command7<T0, T1, T2, T3, T4, T5, T6> c, PendingMarker pendingMarker)
-                    throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6));
+            protected void call(Command.Command7<T0, T1, T2, T3, T4, T5, T6> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked7<T0, T1, T2, T3, T4, T5, T6>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked7<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked7<T0, T1, T2, T3, T4, T5, T6> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1689,28 +1447,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T6> type of parameter7
          * @param <T7> type of parameter8
          */
-        public static class ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7> extends ReturnClassifier<
-                Command.Command8<T0, T1, T2, T3, T4, T5, T6, T7>,
-                FutureTransformer.Locked.Locked8<T0, T1, T2, T3, T4, T5, T6, T7>
-                > {
+        public static class ReturnClassifier8<T0, T1, T2, T3, T4, T5, T6, T7> extends ReturnClassifier<Command.Command8<T0, T1, T2, T3, T4, T5, T6, T7>, FutureTransformer.Locked.Locked8<T0, T1, T2, T3, T4, T5, T6, T7>> {
 
             // Constructors
-
             private ReturnClassifier8(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner8<R, R, T0, T1, T2, T3, T4, T5, T6, T7>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner8<>(preconditions(), Converter.value());
+            public <R> Runner.Runner8<R, R, T0, T1, T2, T3, T4, T5, T6, T7> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1719,26 +1471,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner8<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner8<>(preconditions(), Converter.future());
+            public <R> Runner.Runner8<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command8<T0, T1, T2, T3, T4, T5, T6, T7> c, PendingMarker pendingMarker)
-                    throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7));
+            protected void call(Command.Command8<T0, T1, T2, T3, T4, T5, T6, T7> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked8<T0, T1, T2, T3, T4, T5, T6, T7>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked8<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked8<T0, T1, T2, T3, T4, T5, T6, T7> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1753,28 +1499,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T7> type of parameter8
          * @param <T8> type of parameter9
          */
-        public static class ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends ReturnClassifier<
-                Command.Command9<T0, T1, T2, T3, T4, T5, T6, T7, T8>,
-                FutureTransformer.Locked.Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                > {
+        public static class ReturnClassifier9<T0, T1, T2, T3, T4, T5, T6, T7, T8> extends ReturnClassifier<Command.Command9<T0, T1, T2, T3, T4, T5, T6, T7, T8>, FutureTransformer.Locked.Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>> {
 
             // Constructors
-
             private ReturnClassifier9(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner9<R, R, T0, T1, T2, T3, T4, T5, T6, T7, T8>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner9<>(preconditions(), Converter.value());
+            public <R> Runner.Runner9<R, R, T0, T1, T2, T3, T4, T5, T6, T7, T8> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1783,26 +1523,20 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner9<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7, T8>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner9<>(preconditions(), Converter.future());
+            public <R> Runner.Runner9<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7, T8> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command9<T0, T1, T2, T3, T4, T5, T6, T7, T8> c,
-                                PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7), typedResult(8));
+            protected void call(Command.Command9<T0, T1, T2, T3, T4, T5, T6, T7, T8> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked9<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked9<T0, T1, T2, T3, T4, T5, T6, T7, T8> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -1818,28 +1552,22 @@ abstract public class BaseRedSynchronizer {
          * @param <T8> type of parameter9
          * @param <T9> type of parameter10
          */
-        public static class ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends ReturnClassifier<
-                Command.Command10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>,
-                FutureTransformer.Locked.Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                > {
+        public static class ReturnClassifier10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends ReturnClassifier<Command.Command10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, FutureTransformer.Locked.Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>> {
 
             // Constructors
-
             private ReturnClassifier10(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner10<R, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner10<>(preconditions(), Converter.value());
+            public <R> Runner.Runner10<R, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1848,51 +1576,41 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.Runner10<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.Runner10<>(preconditions(), Converter.future());
+            public <R> Runner.Runner10<Future<R>, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
-            protected void call(Command.Command10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> c,
-                                PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7), typedResult(8), typedResult(9));
+            protected void call(Command.Command10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> c, PendingMarker pendingMarker) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.Locked10<>(oldPreconditions, markers);
+            protected FutureTransformer.Locked.Locked10<T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
          * A {@link ReturnClassifier} of N parameters
          */
-        public static class ReturnClassifierN extends ReturnClassifier<
-                Command.CommandN, FutureTransformer.Locked.LockedN> {
+        public static class ReturnClassifierN extends ReturnClassifier<Command.CommandN, FutureTransformer.Locked.LockedN> {
 
             // Constructors
-
             private ReturnClassifierN(RedFuture[] preconditions) {
                 super(preconditions);
             }
 
             // Public
-
             /**
              * Sets the expected result of the execution to be a direct value of the given class
              * @param tClass class of the result
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.RunnerN<R, R>
-            produce(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.RunnerN<>(preconditions(), Converter.value());
+            public <R> Runner.RunnerN<R, R> produce(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             /**
@@ -1901,26 +1619,21 @@ abstract public class BaseRedSynchronizer {
              * @param <R>    type of the result
              * @return a middleware {@link Runner} instance
              */
-            public <R> Runner.RunnerN<Future<R>, R>
-            produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
-                return new Runner.RunnerN<>(preconditions(), Converter.future());
+            public <R> Runner.RunnerN<Future<R>, R> produceFutureOf(@SuppressWarnings("unused") Class<R> tClass) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             // Private
-
             @Override
             protected void call(Command.CommandN c, PendingMarker pendingMarker) throws Throwable {
-                c.call(pendingMarker, new Results(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
 
             @Override
-            protected FutureTransformer.Locked.LockedN
-            transformer(RedFuture[] oldPreconditions, Marker... markers) {
-                return new FutureTransformer.Locked.LockedN(oldPreconditions, markers);
+            protected FutureTransformer.Locked.LockedN transformer(RedFuture[] oldPreconditions, Marker... markers) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
-
     }
 
     /**
@@ -1936,7 +1649,6 @@ abstract public class BaseRedSynchronizer {
     abstract protected static class Runner<FUNCTION extends Function, WRAPPER, R> extends Middleware {
 
         // Fields
-
         /**
          * A converter to be used to convert from the wrapper type
          * to the actual result type
@@ -1944,40 +1656,22 @@ abstract public class BaseRedSynchronizer {
         private final Converter<WRAPPER, R> _converter;
 
         // Constructors
-
         private Runner(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
             super(preconditions);
             _converter = converter;
         }
 
         // Public
-
         /**
          * Receive a function to execute and invokes it
          * @param f function to execute
          * @return a result of the execution
          */
         public Result<R> byExecuting(FUNCTION f) {
-            Result<R> result = new Result<>();
-            RedFuture
-                    .hub()
-                    .adoptFutures(preconditions())
-                    .uniteOptimistically()
-                    .addFailureCallback(result._future::fail)
-                    .addSuccessCallback(() -> {
-                        try {
-                            WRAPPER wrapper = call(f);
-                            RedFutureOf<R> toFollow = _converter.convert(wrapper);
-                            result._future.follow(toFollow);
-                        } catch (Throwable t) {
-                            result._future.fail(t);
-                        }
-                    });
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         // Private
-
         /**
          * Receive the function to call and calls it.
          * This method is abstract since calling the function depends on the concrete
@@ -1989,14 +1683,12 @@ abstract public class BaseRedSynchronizer {
         abstract protected WRAPPER call(FUNCTION f) throws Throwable;
 
         // Static
-
         /**
          * A {@link Runner} of 0 parameters
          * @param <WRAPPER>  type of the object to be returned from the function
          * @param <R>        the type of the result of the execution
          */
-        public static class Runner0<WRAPPER, R>
-                extends Runner<Function.Function0<WRAPPER>, WRAPPER, R> {
+        public static class Runner0<WRAPPER, R> extends Runner<Function.Function0<WRAPPER>, WRAPPER, R> {
 
             private Runner0(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2004,9 +1696,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function0<WRAPPER> f) throws Throwable {
-                return f.call();
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2015,8 +1706,7 @@ abstract public class BaseRedSynchronizer {
          * @param <R>       the type of the result of the execution
          * @param <T0>      type of parameter1
          */
-        public static class Runner1<WRAPPER, R, T0>
-                extends Runner<Function.Function1<WRAPPER, T0>, WRAPPER, R> {
+        public static class Runner1<WRAPPER, R, T0> extends Runner<Function.Function1<WRAPPER, T0>, WRAPPER, R> {
 
             private Runner1(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2024,9 +1714,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function1<WRAPPER, T0> f) throws Throwable {
-                return f.call(typedResult(0));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2036,8 +1725,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T0>      type of parameter1
          * @param <T1>      type of parameter2
          */
-        public static class Runner2<WRAPPER, R, T0, T1>
-                extends Runner<Function.Function2<WRAPPER, T0, T1>, WRAPPER, R> {
+        public static class Runner2<WRAPPER, R, T0, T1> extends Runner<Function.Function2<WRAPPER, T0, T1>, WRAPPER, R> {
 
             private Runner2(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2045,9 +1733,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function2<WRAPPER, T0, T1> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2058,8 +1745,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T1>      type of parameter2
          * @param <T2>      type of parameter3
          */
-        public static class Runner3<WRAPPER, R, T0, T1, T2>
-                extends Runner<Function.Function3<WRAPPER, T0, T1, T2>, WRAPPER, R> {
+        public static class Runner3<WRAPPER, R, T0, T1, T2> extends Runner<Function.Function3<WRAPPER, T0, T1, T2>, WRAPPER, R> {
 
             private Runner3(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2067,9 +1753,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function3<WRAPPER, T0, T1, T2> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2081,8 +1766,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T2>      type of parameter3
          * @param <T3>      type of parameter4
          */
-        public static class Runner4<WRAPPER, R, T0, T1, T2, T3>
-                extends Runner<Function.Function4<WRAPPER, T0, T1, T2, T3>, WRAPPER, R> {
+        public static class Runner4<WRAPPER, R, T0, T1, T2, T3> extends Runner<Function.Function4<WRAPPER, T0, T1, T2, T3>, WRAPPER, R> {
 
             private Runner4(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2090,9 +1774,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function4<WRAPPER, T0, T1, T2, T3> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2105,8 +1788,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T3>      type of parameter4
          * @param <T4>      type of parameter5
          */
-        public static class Runner5<WRAPPER, R, T0, T1, T2, T3, T4>
-                extends Runner<Function.Function5<WRAPPER, T0, T1, T2, T3, T4>, WRAPPER, R> {
+        public static class Runner5<WRAPPER, R, T0, T1, T2, T3, T4> extends Runner<Function.Function5<WRAPPER, T0, T1, T2, T3, T4>, WRAPPER, R> {
 
             private Runner5(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2114,9 +1796,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function5<WRAPPER, T0, T1, T2, T3, T4> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2130,8 +1811,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T4>      type of parameter5
          * @param <T5>      type of parameter6
          */
-        public static class Runner6<WRAPPER, R, T0, T1, T2, T3, T4, T5>
-                extends Runner<Function.Function6<WRAPPER, T0, T1, T2, T3, T4, T5>, WRAPPER, R> {
+        public static class Runner6<WRAPPER, R, T0, T1, T2, T3, T4, T5> extends Runner<Function.Function6<WRAPPER, T0, T1, T2, T3, T4, T5>, WRAPPER, R> {
 
             private Runner6(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2139,10 +1819,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function6<WRAPPER, T0, T1, T2, T3, T4, T5> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2157,8 +1835,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T5>      type of parameter6
          * @param <T6>      type of parameter7
          */
-        public static class Runner7<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6>
-                extends Runner<Function.Function7<WRAPPER, T0, T1, T2, T3, T4, T5, T6>, WRAPPER, R> {
+        public static class Runner7<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6> extends Runner<Function.Function7<WRAPPER, T0, T1, T2, T3, T4, T5, T6>, WRAPPER, R> {
 
             private Runner7(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2166,10 +1843,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function7<WRAPPER, T0, T1, T2, T3, T4, T5, T6> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2185,8 +1860,7 @@ abstract public class BaseRedSynchronizer {
          * @param <T6>      type of parameter7
          * @param <T7>      type of parameter8
          */
-        public static class Runner8<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7>
-                extends Runner<Function.Function8<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7>, WRAPPER, R> {
+        public static class Runner8<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7> extends Runner<Function.Function8<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7>, WRAPPER, R> {
 
             private Runner8(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
@@ -2194,10 +1868,8 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.Function8<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7> f) throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2214,20 +1886,16 @@ abstract public class BaseRedSynchronizer {
          * @param <T7>      type of parameter8
          * @param <T8>      type of parameter9
          */
-        public static class Runner9<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7, T8>
-                extends Runner<Function.Function9<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8>, WRAPPER, R> {
+        public static class Runner9<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7, T8> extends Runner<Function.Function9<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8>, WRAPPER, R> {
 
             private Runner9(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
             }
 
             @Override
-            protected WRAPPER call(Function.Function9<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8> f)
-                    throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7), typedResult(8));
+            protected WRAPPER call(Function.Function9<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8> f) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2245,20 +1913,16 @@ abstract public class BaseRedSynchronizer {
          * @param <T8>      type of parameter9
          * @param <T9>      type of parameter10
          */
-        public static class Runner10<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>
-                extends Runner<Function.Function10<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, WRAPPER, R> {
+        public static class Runner10<WRAPPER, R, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> extends Runner<Function.Function10<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9>, WRAPPER, R> {
 
             private Runner10(RedFuture[] preconditions, Converter<WRAPPER, R> converter) {
                 super(preconditions, converter);
             }
 
             @Override
-            protected WRAPPER call(Function.Function10<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> f)
-                    throws Throwable {
-                return f.call(typedResult(0), typedResult(1), typedResult(2), typedResult(3), typedResult(4),
-                        typedResult(5), typedResult(6), typedResult(7), typedResult(8), typedResult(9));
+            protected WRAPPER call(Function.Function10<WRAPPER, T0, T1, T2, T3, T4, T5, T6, T7, T8, T9> f) throws Throwable {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -2274,14 +1938,12 @@ abstract public class BaseRedSynchronizer {
 
             @Override
             protected WRAPPER call(Function.FunctionN<WRAPPER> f) throws Throwable {
-                return f.call(new Results(this));
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
-
     }
 
     // Invoke-ables
-
     /**
      * A function to be invoked with expected number of parameters,
      * and return the result wrapper
@@ -2300,7 +1962,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call() throws Throwable;
-
         }
 
         /**
@@ -2317,7 +1978,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0) throws Throwable;
-
         }
 
         /**
@@ -2336,7 +1996,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1) throws Throwable;
-
         }
 
         /**
@@ -2357,7 +2016,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2) throws Throwable;
-
         }
 
         /**
@@ -2380,7 +2038,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3) throws Throwable;
-
         }
 
         /**
@@ -2405,7 +2062,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4) throws Throwable;
-
         }
 
         /**
@@ -2432,7 +2088,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5) throws Throwable;
-
         }
 
         /**
@@ -2461,7 +2116,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6) throws Throwable;
-
         }
 
         /**
@@ -2492,7 +2146,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7) throws Throwable;
-
         }
 
         /**
@@ -2525,7 +2178,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8) throws Throwable;
-
         }
 
         /**
@@ -2560,7 +2212,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8, T9 f9) throws Throwable;
-
         }
 
         /**
@@ -2576,9 +2227,7 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             WRAPPER call(Results results) throws Throwable;
-
         }
-
     }
 
     /**
@@ -2600,7 +2249,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker) throws Throwable;
-
         }
 
         /**
@@ -2618,7 +2266,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0) throws Throwable;
-
         }
 
         /**
@@ -2638,7 +2285,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1) throws Throwable;
-
         }
 
         /**
@@ -2660,7 +2306,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2) throws Throwable;
-
         }
 
         /**
@@ -2684,7 +2329,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3) throws Throwable;
-
         }
 
         /**
@@ -2710,7 +2354,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4) throws Throwable;
-
         }
 
         /**
@@ -2738,7 +2381,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5) throws Throwable;
-
         }
 
         /**
@@ -2768,7 +2410,6 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6) throws Throwable;
-
         }
 
         /**
@@ -2799,9 +2440,7 @@ abstract public class BaseRedSynchronizer {
              * @param f7            result of precondition 8
              * @throws Throwable to enable throwable catching
              */
-            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7)
-                    throws Throwable;
-
+            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7) throws Throwable;
         }
 
         /**
@@ -2834,9 +2473,7 @@ abstract public class BaseRedSynchronizer {
              * @param f8            result of precondition 9
              * @throws Throwable to enable throwable catching
              */
-            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8)
-                    throws Throwable;
-
+            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8) throws Throwable;
         }
 
         /**
@@ -2871,9 +2508,7 @@ abstract public class BaseRedSynchronizer {
              * @param f9            result of precondition 10
              * @throws Throwable to enable throwable catching
              */
-            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8, T9 f9)
-                    throws Throwable;
-
+            void call(PendingMarker pendingMarker, T0 f0, T1 f1, T2 f2, T3 f3, T4 f4, T5 f5, T6 f6, T7 f7, T8 f8, T9 f9) throws Throwable;
         }
 
         /**
@@ -2890,13 +2525,10 @@ abstract public class BaseRedSynchronizer {
              * @throws Throwable to enable throwable catching
              */
             void call(PendingMarker pendingMarker, Results results) throws Throwable;
-
         }
-
     }
 
     // Results classes
-
     /**
      * Class representing the result of an async execution, when completed
      * producing either a value of T or a {@link Throwable}
@@ -2905,18 +2537,15 @@ abstract public class BaseRedSynchronizer {
     protected static class Result<T> {
 
         // Fields
-
         /**
          * The underlying {@link RedFutureOf}
          */
         final OpenRedFutureOf<T> _future;
 
         // Constructors
-
         private Result() {
             _future = RedFuture.futureOf();
         }
-
     }
 
     /**
@@ -2926,18 +2555,15 @@ abstract public class BaseRedSynchronizer {
     protected static class Marker {
 
         // Fields
-
         /**
          * The underlying {@link RedFuture}
          */
         final OpenRedFuture _future;
 
         // Constructors
-
         private Marker() {
             _future = RedFuture.future();
         }
-
     }
 
     /**
@@ -2947,25 +2573,22 @@ abstract public class BaseRedSynchronizer {
     protected static class PendingMarker {
 
         // Fields
-
         /**
          * The Underlying marker to manipulate
          */
         private final Marker _marker;
 
         // Constructors
-
         private PendingMarker(Marker marker) {
             _marker = marker;
         }
 
         // Public
-
         /**
          * Marks the execution as successfully completed
          */
         public void complete() {
-            _marker._future.resolve();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -2973,9 +2596,8 @@ abstract public class BaseRedSynchronizer {
          * @param t cause of failure
          */
         public void fail(Throwable t) {
-            _marker._future.fail(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -2990,13 +2612,11 @@ abstract public class BaseRedSynchronizer {
         private final Middleware _middleware;
 
         // Constructors
-
         private Results(Middleware middleware) {
             _middleware = middleware;
         }
 
         // Public
-
         /**
          * Returns the matching precondition result.
          * The index is zero-based (<a>https://en.wikipedia.org/wiki/Zero-based_numbering</a>).
@@ -3008,20 +2628,11 @@ abstract public class BaseRedSynchronizer {
          * of the matching precondition, or the given index is out of bounds
          */
         public <T> T result(int index, Class<T> tClass) {
-            Object result = _middleware.objectResult(index);
-            if (result == null) {
-                return null;
-            }
-            if (!tClass.isInstance(result)) {
-                throw new IllegalArgumentException("result " + index + " is not of type " + tClass.getName());
-            }
-            return tClass.cast(result);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     // Static
-
     /**
      * An interface for simple conversion of the different wrapper options
      * (direct value, {@link Future}, {@link ListenableFuture} or {@link RedFutureOf})
@@ -3039,7 +2650,6 @@ abstract public class BaseRedSynchronizer {
         RedFutureOf<R> convert(WRAPPER wrapper);
 
         // Static
-
         /**
          * Returns a converter which receives a value and returns a resolved
          * future of the value
@@ -3048,7 +2658,7 @@ abstract public class BaseRedSynchronizer {
          * @return a converter converting direct values
          */
         static <R> Converter<R, R> value() {
-            return RedFuture::resolvedOf;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -3059,9 +2669,8 @@ abstract public class BaseRedSynchronizer {
          * @return a converter converting {@link Future} values
          */
         static <R> Converter<Future<R>, R> future() {
-            return RedFuture::convert;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -3071,25 +2680,22 @@ abstract public class BaseRedSynchronizer {
     abstract private static class Middleware {
 
         // Private
-
         /**
          * An array of precondition Futures of the construction chain
          */
         private final RedFuture[] _preconditions;
 
         // Constructors
-
         private Middleware(RedFuture[] preconditions) {
             _preconditions = preconditions;
         }
 
         // Private
-
         /**
          * @return the array of preconditions
          */
         RedFuture[] preconditions() {
-            return _preconditions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -3098,14 +2704,7 @@ abstract public class BaseRedSynchronizer {
          * @throws IllegalArgumentException in case given index contains no result
          */
         Object objectResult(int index) {
-            if (index < 0 || index >= _preconditions.length) {
-                throw new IllegalArgumentException("no result at index " + index);
-            }
-            RedFuture future = _preconditions[index];
-            if (!(future instanceof RedFutureOf)) {
-                throw new IllegalArgumentException("no result at index " + index);
-            }
-            return ((RedFutureOf) future).tryGet();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -3115,15 +2714,7 @@ abstract public class BaseRedSynchronizer {
          * @throws IllegalArgumentException in case given index contains no result, or the type is wrong
          */
         <T> T typedResult(int index) {
-            Object result = objectResult(index);
-            try {
-                //noinspection unchecked
-                return result == null ? null : (T) result;
-            } catch (Exception e) {
-                throw new IllegalArgumentException("result at index " + index + " is not of expected type");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
-
 }

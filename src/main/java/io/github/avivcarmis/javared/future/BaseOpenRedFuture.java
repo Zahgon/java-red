@@ -6,7 +6,6 @@ import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.SettableFuture;
 import io.github.avivcarmis.javared.future.callbacks.Callback;
 import io.github.avivcarmis.javared.future.callbacks.EmptyCallback;
-
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
@@ -20,25 +19,21 @@ import java.util.logging.Logger;
 abstract public class BaseOpenRedFuture<T> implements RedFuture {
 
     // Constants
-
     private static final Logger LOGGER = Logger.getLogger(RedFuture.class.getName());
 
     // Fields
-
     /**
      * The underlying Guava future.
      */
     private final SettableFuture<T> _settableFuture;
 
     // Constructors
-
     @SuppressWarnings("WeakerAccess")
     protected BaseOpenRedFuture() {
         _settableFuture = SettableFuture.create();
     }
 
     // Public
-
     /**
      * Fails the future with given throwable.
      * As result of this method invocation, all registered failure and finally callbacks
@@ -48,7 +43,7 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
      * @param throwable cause of the failure
      */
     public void fail(Throwable throwable) {
-        fail(throwable, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,67 +55,60 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
      * @param throwable cause of the failure
      */
     public void tryFail(Throwable throwable) {
-        fail(throwable, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addSuccessCallback(EmptyCallback callback) {
-        Futures.addCallback(_settableFuture, safeCallback(o -> callback.call(), null));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addSuccessCallback(Executor executor, EmptyCallback callback) {
-        Futures.addCallback(_settableFuture, safeCallback(t -> callback.call(), null), executor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addFailureCallback(Callback<Throwable> callback) {
-        Futures.addCallback(_settableFuture, safeCallback(null, callback));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addFailureCallback(Executor executor, Callback<Throwable> callback) {
-        Futures.addCallback(_settableFuture, safeCallback(null, callback), executor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addFinallyCallback(EmptyCallback callback) {
-        Futures.addCallback(_settableFuture, safeCallback(t -> callback.call(), throwable -> callback.call()));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public RedFuture addFinallyCallback(Executor executor, EmptyCallback callback) {
-        Futures.addCallback(_settableFuture, safeCallback(t -> callback.call(), throwable -> callback.call()), executor);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListenableFuture<T> getListenableFuture() {
-        return _settableFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void waitForCompletion() throws ExecutionException, InterruptedException {
-        _settableFuture.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void waitForCompletion(long timeout, TimeUnit unit) throws ExecutionException, InterruptedException, TimeoutException {
-        _settableFuture.get(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isDone() {
-        return _settableFuture.isDone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Private
-
     /**
      * Resolving the underlying {@link SettableFuture} with given value, either logging or
      * not logging warning in case the future is already complete, according to require parameter.
@@ -131,13 +119,7 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
      */
     @SuppressWarnings("WeakerAccess")
     protected boolean resolve(T value, boolean require) {
-        if (!_settableFuture.set(value)) {
-            if (!_settableFuture.isCancelled() && require) {
-                LOGGER.log(Level.WARNING, "red future resolved more than once");
-            }
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,13 +132,7 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
      */
     @SuppressWarnings("WeakerAccess")
     protected boolean fail(Throwable throwable, boolean require) {
-        if (!_settableFuture.setException(throwable)) {
-            if (!_settableFuture.isCancelled() && require) {
-                LOGGER.log(Level.WARNING, "red future failed more than once");
-            }
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,19 +148,7 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
      */
     @SuppressWarnings("WeakerAccess")
     protected <K> FutureCallback<K> safeCallback(Callback<K> onSuccess, Callback<Throwable> onFailure) {
-        return new FutureCallback<K>() {
-
-            @Override
-            public void onSuccess(K t) {
-                call(onSuccess, t);
-            }
-
-            @Override
-            public void onFailure(Throwable throwable) {
-                call(onFailure, throwable);
-            }
-
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private <K> void call(Callback<K> callback, K value) {
@@ -192,10 +156,8 @@ abstract public class BaseOpenRedFuture<T> implements RedFuture {
             try {
                 callback.call(value);
             } catch (Throwable caught) {
-                LOGGER.log(Level.WARNING, "exception thrown during red future callback execution, " +
-                        "this may cause system freeze due to callback propagation stop", caught);
+                LOGGER.log(Level.WARNING, "exception thrown during red future callback execution, " + "this may cause system freeze due to callback propagation stop", caught);
             }
         }
     }
-
 }
